@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/\" -UseBasicParsing -TimeoutSec 30; \"HTTP \" + $r.StatusCode + \" — \" + $r.RawContentLength + \" bytes\" } catch { \"ERROR: \" + $_.Exception.Message })",
+      "PowerShell(npm run build 2>&1)"
+    ]
+  }
+}

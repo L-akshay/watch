@@ -2,26 +2,209 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Japanese palette */
+    --ai: 200 47% 20%;
+    --kinari: 36 35% 93%;
+    --sumi: 0 0% 10%;
+    --sakura: 0 38% 74%;
+    --matcha: 120 14% 49%;
+    --kinu: 60 23% 97%;
+    --gin: 0 0% 75%;
+    --kurenai: 0 50% 46%;
+
+    /* shadcn tokens, mapped onto the Japanese palette */
+    --background: 36 35% 93%;
+    --foreground: 200 47% 20%;
+    --card: 60 23% 97%;
+    --card-foreground: 200 47% 20%;
+    --popover: 60 23% 97%;
+    --popover-foreground: 200 47% 20%;
+    --primary: 200 47% 20%;
+    --primary-foreground: 36 35% 93%;
+    --secondary: 0 38% 74%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 36 20% 88%;
+    --muted-foreground: 200 14% 40%;
+    --accent: 0 38% 74%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 50% 46%;
+    --destructive-foreground: 60 23% 97%;
+    --border: 0 0% 80%;
+    --input: 0 0% 80%;
+    --ring: 0 38% 74%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-kinari text-ai;
+    font-family: var(--font-noto-serif-jp), var(--font-zen-kaku), serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--sakura) / 0.4);
+    color: hsl(var(--sumi));
+  }
+
+  /* Custom focus ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--sakura));
+    outline-offset: 3px;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .font-display {
+    font-family: var(--font-noto-serif-jp), var(--font-cormorant), serif;
+  }
+  .font-body {
+    font-family: var(--font-zen-kaku), var(--font-noto-serif-jp), sans-serif;
+  }
+  .font-jp {
+    font-family: var(--font-noto-serif-jp), serif;
+  }
+  .font-mono {
+    font-family: var(--font-ibm-plex-mono), monospace;
+  }
+
+  /* Glassmorphism — subtle, not overdone */
+  .glass {
+    background: hsla(60, 23%, 97%, 0.5);
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    border: 1px solid hsla(0, 0%, 75%, 0.25);
+  }
+
+  .glass-dark {
+    background: hsla(0, 0%, 10%, 0.4);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid hsla(0, 0%, 75%, 0.15);
+  }
+
+  .asanoha-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%231B3A4B' stroke-width='0.5' opacity='0.06'/%3E%3Cpath d='M20 0L20 40M0 20L40 20' fill='none' stroke='%231B3A4B' stroke-width='0.3' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+
+  .asanoha-overlay,
+  .asanoha-hero-light,
+  .asanoha-footer,
+  .asanoha-contact {
+    position: relative;
+  }
+
+  .asanoha-overlay::before,
+  .asanoha-hero-light::before,
+  .asanoha-footer::before,
+  .asanoha-contact::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%231B3A4B' stroke-width='0.5' opacity='0.06'/%3E%3Cpath d='M20 0L20 40M0 20L40 20' fill='none' stroke='%231B3A4B' stroke-width='0.3' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+
+  .asanoha-overlay::before,
+  .asanoha-contact::before {
+    opacity: 0.06;
+  }
+
+  .asanoha-hero-light::before {
+    opacity: 0.03;
+  }
+
+  .asanoha-footer::before {
+    opacity: 0.02;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .clip-revealed {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+/* Custom crosshair cursor — desktop only, fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><line x1='12' y1='4' x2='12' y2='20' stroke='%23C0C0C0' stroke-width='1'/><line x1='4' y1='12' x2='20' y2='12' stroke='%23C0C0C0' stroke-width='1'/></svg>") 12 12,
+      crosshair;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: pointer;
+  }
+}
+
+/* Reduced motion — disable parallax, scrub, Ken Burns, 3D tilt; keep opacity */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ken-burns,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  [data-parallax],
+  [data-tilt] {
+    transform: none !important;
   }
 }

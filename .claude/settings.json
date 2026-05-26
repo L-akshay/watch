@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\"---\")",
+      "PowerShell(npx tsc --noEmit 2>&1)",
+      "PowerShell(npm ls lucide-react 2>&1; \"---\"; \\(Test-Path \"node_modules\\\\lucide-react\\\\package.json\"\\); if \\(Test-Path \"node_modules\\\\lucide-react\\\\package.json\"\\) { \\(Get-Content node_modules\\\\lucide-react\\\\package.json | ConvertFrom-Json\\).version })",
+      "PowerShell(npm run dev 2>&1)"
+    ]
+  }
+}
