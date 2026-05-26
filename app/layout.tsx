@@ -8,6 +8,8 @@ import {
 import { BRAND } from "@/lib/constants";
 import { GrainOverlay } from "@/components/shared/GrainOverlay";
 import { LenisProvider } from "@/components/shared/LenisProvider";
+import { Navbar } from "@/components/shared/Navbar";
+import { Footer } from "@/components/shared/Footer";
 import { SkipToContent } from "@/components/shared/SkipToContent";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -47,7 +49,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: `${BRAND.name} ${BRAND.nameJp} — ${BRAND.tagline}`,
   description:
-    "TAKUMI — 諏訪の山あいで、職人が一つずつ仕立てる日本の腕時計。静かな時間を、手首に残すために。",
+    `${BRAND.name} — 諏訪の山あいで、職人が一つずつ仕立てる日本の腕時計。静かな時間を、手首に残すために。`,
   openGraph: {
     title: `${BRAND.name} ${BRAND.nameJp}`,
     description: BRAND.tagline,
@@ -68,7 +70,11 @@ export default function RootLayout({
       <body className="font-jp bg-kinari text-ai antialiased">
         <SkipToContent />
         <GrainOverlay />
-        <LenisProvider>{children}</LenisProvider>
+        <LenisProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </LenisProvider>
         <Toaster />
       </body>
     </html>

@@ -13,6 +13,11 @@
     --kinu: 60 23% 97%;
     --gin: 0 0% 75%;
     --kurenai: 0 50% 46%;
+    --rikyu: 92 18% 37%;
+    --beni: 352 55% 42%;
+    --yamabuki: 42 73% 55%;
+    --shironeri: 42 38% 91%;
+    --roiro: 210 10% 7%;
 
     /* shadcn tokens, mapped onto the Japanese palette */
     --background: 36 35% 93%;
@@ -27,7 +32,7 @@
     --secondary-foreground: 0 0% 10%;
     --muted: 36 20% 88%;
     --muted-foreground: 200 14% 40%;
-    --accent: 0 38% 74%;
+    --accent: 42 73% 55%;
     --accent-foreground: 0 0% 10%;
     --destructive: 0 50% 46%;
     --destructive-foreground: 60 23% 97%;
@@ -68,7 +73,7 @@
   }
 
   ::selection {
-    background: hsl(var(--sakura) / 0.4);
+    background: hsl(var(--yamabuki) / 0.28);
     color: hsl(var(--sumi));
   }
 

@@ -5,6 +5,7 @@ import { gsap } from "@/lib/gsap";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 import { KanjiWatermark } from "@/components/shared/KanjiWatermark";
+import { BRAND } from "@/lib/constants";
 
 type Event = {
   year: number;
@@ -17,7 +18,7 @@ const EVENTS: Event[] = [
     year: 1968,
     title: "諏訪に創業",
     description:
-      "東京で経験を積んだ三人の時計師が、長野・諏訪へ移りました。小さな工房から、TAKUMIの時間が始まります。",
+      `東京で経験を積んだ三人の時計師が、長野・諏訪へ移りました。小さな工房から、${BRAND.name}の時間が始まります。`,
   },
   {
     year: 1975,
@@ -41,13 +42,13 @@ const EVENTS: Event[] = [
     year: 2015,
     title: "滑らかな秒針へ",
     description:
-      "秒針が刻むのではなく、すっと流れる。その静かな動きに、TAKUMIらしい時間の見え方を重ねました。",
+      `秒針が刻むのではなく、すっと流れる。その静かな動きに、${BRAND.name}らしい時間の見え方を重ねました。`,
   },
   {
     year: 2026,
     title: "季の三作を発表",
     description:
-      "春、秋、冬。それぞれの季節の空気を、三つの時計に込めました。いまのTAKUMIを表す、大切なコレクションです。",
+      `春、秋、冬。それぞれの季節の空気を、三つの時計に込めました。いまの${BRAND.name}を表す、大切なコレクションです。`,
   },
 ];
 

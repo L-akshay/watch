@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { KanjiWatermark } from "@/components/shared/KanjiWatermark";
+import { BRAND } from "@/lib/constants";
 
 type Panel = {
   kanji: string;
@@ -38,7 +39,7 @@ const PANELS: Panel[] = [
     kanji: "間",
     romaji: "ま",
     meaning: "余白が、時間を深くする",
-    body: "針が進む音だけでなく、そのあいだにある静けさも大切にしたい。TAKUMIの文字盤には、その余白があります。",
+    body: `針が進む音だけでなく、そのあいだにある静けさも大切にしたい。${BRAND.name}の文字盤には、その余白があります。`,
     image:
       "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=2000&q=85",
     imageAlt: "余白を活かした白い時計文字盤",

@@ -45,7 +45,6 @@ export function Hero() {
   const sakuraLineRef = useRef<HTMLSpanElement | null>(null);
   const subtextRef = useRef<HTMLParagraphElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
 
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -140,10 +139,6 @@ export function Hero() {
         ctaRef.current.style.transform = `translateY(${(1 - s) * 15}px)`;
       }
 
-      // Scroll indicator — fades on any progress
-      if (scrollIndicatorRef.current) {
-        scrollIndicatorRef.current.style.opacity = `${Math.max(0, 1 - p * 4)}`;
-      }
     };
 
     // Reduced motion: jump to final state, no ScrollTrigger.
@@ -345,7 +340,7 @@ export function Hero() {
             src="/images/hero-watch.png"
             width={540}
             height={680}
-            alt="TAKUMI 冬霞の腕時計"
+            alt={`${BRAND.name} 冬霞の腕時計`}
             className="object-contain"
             style={{ filter: 'drop-shadow(0 25px 50px rgba(0,0,0,0.35))' }}
             priority
@@ -362,35 +357,9 @@ export function Hero() {
           </span>
         </div>
 
-        {/* ── z-[20] Scroll indicator (fades on scroll) ─────────────────── */}
-        <div
-          ref={scrollIndicatorRef}
-          aria-hidden
-          className="
-            pointer-events-none absolute bottom-8 left-1/2 z-[20]
-            flex -translate-x-1/2 flex-col items-center gap-3
-          "
-          style={{ willChange: "opacity" }}
-        >
-          <span
-            className="block w-px animate-scroll-line origin-top"
-            style={{ height: "40px", backgroundColor: "hsl(var(--gin) / 0.7)" }}
-          />
-          <span
-            className="block h-1.5 w-1.5 animate-pulse rounded-full"
-            style={{ backgroundColor: "hsl(var(--gin))" }}
-          />
-          <span
-            className="font-mono uppercase text-gin/80"
-            style={{ fontSize: "10px", letterSpacing: "0.2em" }}
-          >
-            スクロール
-          </span>
-        </div>
-
         {/* Live region for SR users in reduced-motion mode (final state visible immediately) */}
         {reducedMotion && (
-          <span className="sr-only">TAKUMI、静かな時間を手首へ。</span>
+          <span className="sr-only">{BRAND.name}、静かな時間を手首へ。</span>
         )}
       </section>
     </div>

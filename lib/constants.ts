@@ -13,9 +13,15 @@ export const BRAND = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "哲学", href: "#philosophy" },
-  { label: "コレクション", href: "#collection" },
-  { label: "匠の技", href: "#craftsmanship" },
-  { label: "歴史", href: "#heritage" },
+  { label: "哲学", href: "/#philosophy" },
+  { label: "コレクション", href: "/#collection" },
+  { label: "匠の技", href: "/#craftsmanship" },
+  { label: "歴史", href: "/#heritage" },
   { label: "ご予約", href: "/contact" },
+] as const;
+
+export const FOOTER_LINKS = [
+  { label: "お問い合わせ", href: "/contact" },
+  { label: "プライバシーポリシー", href: "/privacy-policy" },
+  { label: "利用規約", href: "/terms" },
 ] as const;
